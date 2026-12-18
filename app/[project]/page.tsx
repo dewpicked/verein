@@ -45,7 +45,13 @@ export default async function ProjectPage({ params }: Props) {
       </header>
       <div className="frame reading">
         <h2>About the project</h2>
-        <p>{project.description}</p>
+        <p>{"introduction" in project ? project.introduction : project.description}</p>
+        {"background" in project && (
+          <section className="mt-10">
+            <h2>Background</h2>
+            <p>{project.background}</p>
+          </section>
+        )}
         <Link className="text-link" href="/#projects"><span aria-hidden="true">←</span> All projects</Link>
       </div>
     </article>
