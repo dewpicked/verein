@@ -1,3 +1,4 @@
+import { Verein } from "../../components/verein";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,21 +19,29 @@ async function resolveProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await resolveProject(params);
+  const teaser = project.slug === "der-verein";
+  const description = teaser
+    ? "Prague, 1888. An invitation to Der Verein, an investigative tabletop roleplaying game of historical mystery and occult horror."
+    : project.description;
   return {
     title: project.title,
-    description: project.description,
+    description,
     alternates: { canonical: `/${project.slug}` },
     openGraph: {
       title: project.title,
-      description: project.description,
+      description,
       url: `/${project.slug}`,
-      images: [{ url: project.image, alt: project.alt }],
+      images: [teaser
+        ? { url: "/images/der-verein/townhouse.jpg", alt: "A gaslit Prague townhouse at dusk" }
+        : { url: project.image, alt: project.alt }],
     },
   };
 }
 
 export default async function ProjectPage({ params }: Props) {
   const project = await resolveProject(params);
+  if (project.slug === "der-verein") return <Verein />;
+
   return (
     <article>
       <header className="hero detail-hero">
@@ -45,8 +54,8 @@ export default async function ProjectPage({ params }: Props) {
       </header>
       <div className="frame reading">
         <h2>About the project</h2>
-        <p>{"introduction" in project ? project.introduction : project.description}</p>
-        {"background" in project && (
+        <p>{"introduction" in project && typeof project.introduction === "string" ? project.introduction : project.description}</p>
+        {"background" in project && typeof project.background === "string" && (
           <section className="mt-10">
             <h2>Background</h2>
             <p>{project.background}</p>

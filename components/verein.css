@@ -1,0 +1,59 @@
+.verein {
+  color-scheme: dark;
+  --ink: #191512;
+  --paper: #ede3d2;
+  --brass: #d3b480;
+  --muted: #cabbab;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, sans-serif;
+}
+.verein { background: var(--ink); color: var(--paper); font: 1.125rem/1.65 var(--serif); }
+.verein a { color: inherit; }
+.verein a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.verein .wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.verein .narrow { width: min(100% - 3rem, 40rem); margin-inline: auto; }
+.verein .verein-hero { display: grid; align-items: center; min-height: clamp(32rem, 78svh, 52rem); background: linear-gradient(90deg, #15110fee, #15110f9c 37%, #15110f14 76%), linear-gradient(0deg,#171310ba,transparent 30%), #261b16 url("/images/der-verein/townhouse.jpg") center 55% / cover no-repeat; }
+.verein .verein-hero-content { padding-block: 4rem; }
+.verein .label, .verein .enter { font: 600 .875rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .14em; }
+.verein .label { color: var(--brass); margin: 0 0 1rem; }
+.verein .place { display: flex; align-items: center; gap: .85rem; }
+.verein .place::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+.verein h1, .verein h2 { font-weight: 400; line-height: 1.04; margin: 0; }
+.verein h1 { font-size: clamp(3.2rem, 9.5vw, 8rem); letter-spacing: -.055em; }
+.verein h2 { font-size: clamp(2.35rem, 5vw, 4rem); letter-spacing: -.045em; }
+.verein p { margin: 1rem 0 0; }
+.verein .motto { font-size: clamp(1.2rem, 3vw, 1.65rem); font-style: italic; line-height: 1.45; color: #e2d3bb; margin: 1.25rem 0 2.25rem; }
+.verein .enter { display: inline-block; padding: .95rem 1.25rem; border: 1px solid #b39463; color: #f1dbb7; text-decoration: none; background: #1b1411b8; }
+.verein .enter:hover { background: #4a2d28; }
+.verein .society { background: #e9deca; color: #30241b; }
+.verein .society .label { color: #704331; }
+.verein .society-grid, .verein .archive-grid, .verein .game-grid { display: grid; align-items: start; gap: clamp(2rem, 7vw, 6.5rem); padding-block: clamp(3.5rem, 8vw, 7rem); grid-template-columns: 1fr 1.12fr; }
+.verein .intro { max-width: 24rem; }
+.verein .plaque { margin-top: 1.5rem; border: 3px double #84623f; padding: 1.25rem .75rem; text-align: center; background: linear-gradient(115deg,#c8aa79,#e8d1a7 49%,#c9ac7e); color: #39291b; box-shadow: inset 0 0 0 4px #d1b78d; }
+.verein .plaque span { display: block; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; }
+.verein .plaque small { display: block; margin-top: .75rem; font-size: .9rem; }
+.verein .history > :first-child { margin-top: 0; }
+.verein .drop::first-letter { float: left; font-size: 3.8rem; line-height: .82; padding: .13em .1em 0 0; color: #733f32; }
+.verein .archive { background: #211917; }
+.verein .archive-grid { align-items: center; grid-template-columns: 1.05fr 1fr; }
+.verein figure { margin: 0; border: 1px solid #806545; padding: .45rem; }
+.verein figure img { width: 100%; height: auto; display: block; }
+.verein .archive p:not(.label), .verein .game p:not(.label) { color: var(--muted); }
+.verein .archive .refrain { font-size: 1.45rem; line-height: 1.35; margin-top: 1.5rem; }
+.verein .refrain em { color: var(--brass); }
+.verein .invitation { background: #422827; border-block: 1px solid #795445; text-align: center; padding-block: clamp(3.5rem, 8vw, 7rem); }
+.verein .ornament { color: var(--brass); display: flex; justify-content: center; align-items: center; gap: .9rem; margin-bottom: 1.3rem; font-size: .7rem; }
+.verein .ornament::before, .verein .ornament::after { content: ""; display: block; width: 3rem; height: 1px; background: #a18361; }
+.verein .invitation p { color: #e1d1c5; }
+.verein .game-grid { grid-template-columns: .8fr 1.2fr; }
+.verein .game-grid > div > :first-child { margin-top: 0; }
+.verein .status { margin-top: 1rem; }
+.verein footer { border-top: 1px solid #624b36; text-align: center; padding: 2.5rem 1.5rem; background: #15110f; color: #d6bd98; font-style: italic; }
+.verein footer p { margin: 0; }
+@media (max-width: 46rem) {
+  .verein .society-grid, .verein .archive-grid, .verein .game-grid { grid-template-columns: 1fr; }
+  .verein .archive figure { order: 1; }
+  .verein .verein-hero { background-position: 62% center; }
+}
+
+body:has(#main > .verein) > .site-footer { display: none; }
