@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer, Header } from "../components/site";
 import { studio } from "../content/studio";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
